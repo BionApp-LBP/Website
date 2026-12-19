@@ -6,11 +6,11 @@ import Script from "next/script";
 
 export const metadata = {
   metadataBase: new URL("https://bionapp.com"),
-  title: "Bion | Credit that moves at your speed",
-  description: "Unsecured stablecoin credit and seamless stablecoin payments for consumers, built for everyday spending with Bion.",
+  title: "Bion | Your everyday super app",
+  description: "Explore digital gift cards, shopping cashback, Bion Points, and referrals in the Bion web app.",
   openGraph: {
-    title: "Bion | Credit that moves at your speed",
-    description: "Unsecured stablecoin credit and stablecoin payments for consumers, made simple for everyday life.",
+    title: "Bion | Your everyday super app",
+    description: "Find gift cards, shopping cashback, Bion Points, and referrals in one place.",
     url: "https://bionapp.com",
     siteName: "BION",
     images: [
@@ -18,7 +18,7 @@ export const metadata = {
         url: "/logo_bion.png",
         width: 1200,
         height: 630,
-        alt: "BION Hero Illustration",
+        alt: "Bion",
       },
     ],
     locale: "en_US",
@@ -26,8 +26,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BION | The Future of Credit is Borderless",
-    description: "Instant, unsecured stablecoin credit. AI-powered on-chain underwriting.",
+    title: "Bion | Your everyday super app",
+    description: "Explore gift cards, shopping cashback, Bion Points, and referrals.",
     images: ["/logo_bion.png"],
   },
   icons: {

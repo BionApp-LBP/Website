@@ -1,0 +1,14 @@
+# Bion Website rewards candidate
+
+Only new paths. Copy `src/` and test into the Website working tree; link /app/account from Launch App. Anchors #points and #referrals apply after an authenticated view loads. It is safe to build with the feature off. Do not present it as live integration.
+
+## Contracts and release gates
+- Browser site origin: `BION_WEB_ACCOUNT_ORIGIN=https://bionapp.com` or the exact canonical HTTPS origin, with no trailing slash. Choose only one canonical host; redirect www before sending login traffic.
+- Runtime feature is disabled unless `BION_WEB_ACCOUNT_ENABLED=true`, a valid HTTPS origin is configured, and the server-only `BION_WEB_ACCOUNT_GATEWAY` is present. Inject the matching secret from the Laravel deployment environment, never the browser or Git.
+- Adapter signs in via the existing Bion account password and passes it server-to-server only to the fixed `https://api.bionapp.com/auth/evm-login`. This endpoint is in the local unpublished Laravel checkout, and applies `throttle:10,1` then delegates to the standard auth controller. Have the ingress guard login traffic as appropriate before publishing. Session cookie is Secure, HttpOnly, SameSite Strict, with 30-minute browser lifetime. The upstream issues a Sanctum bearer token; verify that server-side token expiration and revocation policy match the desired session lifetime before rollout.
+- User data is read via `/user/points`, `/user/task/list?is_web=1`, and `/user/referral/list?perPage=1`; only balance, allowed web opportunities, aggregate count and validated referral code are returned. No balance is invented. Rules for gift purchase, shopping and referral attribution stay in the existing Bion backend. This candidate does not post task completions, create accounts, link Telegram identities, claim actual referral signup attribution, or award credit/QR points.
+- Use a dedicated approved sandbox test account to confirm 0 versus unavailable balance, same-account rewards and referral count, the task eligibility list and logout revocation before flipping this feature on. Confirm the first web gift or shopping reward via an existing sandbox flow rather than a simulated dashboard write. Existing Telegram-only accounts without a verified Bion web credential are not yet supported; keep those balances separate until account linking is verified. The legacy credit application is untouched.
+- The separate EVM cookie is not shared. Add shared session only through an explicit verified integration; do not duplicate checkout or assume authentication federation. Runtime settings must survive the VPS release tooling.
+
+## Checks
+`node --experimental-strip-types --test test/bion-web-account.test.mjs` (Node 22+) validates authentication inputs, error envelopes, bounded reads, privacy projection, and web task eligibility. These are local fixtures, not a live account, checkout, or end-to-end deployment test.
