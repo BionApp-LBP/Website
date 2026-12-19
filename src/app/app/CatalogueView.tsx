@@ -22,7 +22,7 @@ export default function CatalogueView({ kind, page, result }: Props) {
           <h1>{gifts ? "Gift cards" : "Find a store"}</h1>
           <p className={styles.intro}>{gifts
             ? "Browse the gift-card brands available to your Bion account."
-            : "Explore the stores in Bion’s cashback catalogue. To start a tracked shopping trip, use the Bion Telegram Mini App."}</p>
+            : "Explore the stores in Bion’s cashback catalogue. Merchant checkout and cashback tracking aren't available on this page."}</p>
         </header>
         {result.state === "ready" ? (
           <ul className={styles.grid} aria-label={gifts ? "Gift-card brands" : "Cashback stores"}>
@@ -50,7 +50,7 @@ export default function CatalogueView({ kind, page, result }: Props) {
         )}
         <aside className={styles.note}>
           <p>{gifts ? "Web checkout isn’t enabled on this page. To purchase a gift card, use the existing Telegram Mini App." : "Cashback depends on a tracked Bion shopping trip and each store’s terms."}</p>
-          <a href={telegram} rel="noopener noreferrer" target="_blank">Open the Bion Telegram Mini App ↗</a>
+          <a href={gifts ? telegram : "https://webapp.bionapp.com/all-stores"} rel="noopener noreferrer" target="_blank">{gifts ? "Open the Bion Telegram Mini App ↗" : "Open existing Bion shopping ↗"}</a>
         </aside>
       </div>
     </main>

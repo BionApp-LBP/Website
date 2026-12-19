@@ -2,7 +2,11 @@
 
 Based on BionApp-LBP/Website `main` commit 1fb4ec491de8fb912651a895d8fb8609b2f671c8. The real homepage is the rewrite to `public/bion-colour-city.html`. The separate legacy credit app and unpublished multichain checkout are outside this patch. No Scan to Pay was added.
 
-## Scope
+## Public first phase
+- The shopping catalogue can be browsed without a login. The existing shop and Telegram gift card destinations are explicitly labelled external handoffs, not a web checkout or attribution integration.
+- Wallet sign-in has no active control until the backend verifies a signature and maps the proven wallet to an existing Bion identity. No email form or account HTTP endpoints are exposed in this phase; earlier adapter code is retained separately in repository history and inactive UI files.
+
+## Original candidate scope
 - The Colour City homepage's Launch App opens the new `/app` hub. The homepage no longer links directly to legacy credit or shows its calculator or active eligibility claims. Credit, local ramps, and virtual cards are noninteractive Coming Soon tiles.
 - Shopping is a public read-only catalogue. No native tracked purchase link or cashback attribution is claimed. Gift cards use the authenticated read-only catalogue, with no checkout, charge or fulfilment in this patch.
 - The account adapter is off by default. It is designed to use Bion email/password sign-in and show only real points balance, eligible earning opportunities, and referral count/code. No points are purchased or awarded here. Telegram-only identity linking and web referral attribution are unverified.

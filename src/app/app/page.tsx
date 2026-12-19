@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 };
 
 const products = [
-  { name: "Gift cards", description: "Browse digital gift cards and see the options available for your market.", icon: LuGift, tone: "gift", href: "/app/gift-cards" },
   { name: "Shopping & cashback", description: "Discover stores and see their cashback offers.", icon: LuShoppingBag, tone: "shopping", href: "/app/shopping" },
-  { name: "Bion Points", description: "View your balance and discover ways to earn points.", icon: LuSparkles, tone: "points", href: "/app/account#points" },
-  { name: "Referrals", description: "View your referral details from your Bion account.", icon: LuUsers, tone: "referrals", href: "/app/account#referrals" },
+  { name: "Gift cards", description: "See gift card options and open the existing Bion Telegram Mini App to purchase.", icon: LuGift, tone: "gift", href: "/app/gift-cards" },
+  { name: "Bion Points", description: "Earn-only points. Web balance access is coming soon.", icon: LuSparkles, tone: "points", href: "/app/account#points" },
+  { name: "Referrals", description: "Web referral details are coming soon.", icon: LuUsers, tone: "referrals", href: "/app/account#referrals" },
 ] as const;
 const future = [
   { name: "Credit", description: "Credit applications are not available on the web yet.", icon: LuWalletCards },
@@ -31,6 +31,7 @@ export default function WebApp() {
             <Image src="/bion_logo_1.png" alt="Bion" width={112} height={44} priority />
           </Link>
           <nav aria-label="Web app navigation" className={styles.nav}>
+            <span className={styles.status}>Wallet sign-in coming soon</span>
             <Link className={styles.secondary} href="/"><LuArrowLeft aria-hidden="true" /> Back to site</Link>
           </nav>
         </div>
@@ -40,7 +41,7 @@ export default function WebApp() {
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>BION WEB APP</span>
             <h1 id="app-title">Your everyday <em>super app.</em></h1>
-            <p>Explore Bion products, track your rewards, and invite friends.</p>
+            <p>Browse cashback stores and find Bion products.</p>
           </div>
         </section>
         <section className={styles.products} aria-labelledby="products-title">
