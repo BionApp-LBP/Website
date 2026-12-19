@@ -1,25 +1,30 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import styles from "../catalogue.module.css";
+import GiftCardsClient from "./GiftCardsClient";
 
-export const metadata: Metadata = { title: "Gift cards | Bion" };
+export const metadata: Metadata = { title: "Digital gift cards | Bion" };
+export const dynamic = "force-dynamic";
+type Market = { code: string; name: string };
 
-export default function GiftCardsPage() {
-  return (
-    <main className={styles.catalogue}>
-      <div className={styles.shell}>
-        <Link href="/app" className={styles.back}>← Bion app</Link>
-        <header>
-          <p className={styles.label}>Digital gift cards</p>
-          <h1>Gift cards</h1>
-          <p className={styles.intro}>Browse and buy gift cards in the existing Bion Telegram Mini App. Web checkout isn’t available yet.</p>
-        </header>
-        <section className={styles.empty} aria-label="Gift card checkout status">
-          <h2>Gift cards on Telegram</h2>
-          <p>Continue in Telegram to see available brands and checkout options for your market.</p>
-          <a href="https://t.me/bionapp_bot" rel="noopener noreferrer" target="_blank" className={styles.button}>Open Bion on Telegram ↗</a>
-        </section>
-      </div>
-    </main>
-  );
+async function readMarkets(): Promise<Market[]> {
+  try {
+    const response = await fetch("https://api.bionapp.com/public/giftcard-filter", {
+      headers: { Accept: "application/json" },
+      next: { revalidate: 3600 },
+      redirect: "error",
+      signal: AbortSignal.timeout(5500),
+    });
+    if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return [];
+    const result = await response.json();
+    if (!Array.isArray(result?.data?.countries)) return [];
+    const values = new Map<string, string>();
+    for (const row of result.data.countries.slice(0, 250)) {
+      if (typeof row?.code === "string" && /^[A-Z]{2}$/.test(row.code) &&
+        typeof row.name === "string" && row.name.trim()) values.set(row.code, row.name.trim().slice(0, 100));
+    }
+    return Array.from(values, ([code, name]) => ({ code, name })).sort((a, b) => a.name.localeCompare(b.name, "en"));
+  } catch { return []; }
+}
+
+export default async function GiftCardsPage() {
+  return <GiftCardsClient markets={await readMarkets()} />;
 }

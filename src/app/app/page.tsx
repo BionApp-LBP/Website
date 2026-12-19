@@ -1,83 +1,53 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { LuArrowLeft, LuArrowRight, LuArrowLeftRight, LuCreditCard, LuGift, LuShoppingBag, LuSparkles, LuUsers, LuWalletCards } from "react-icons/lu";
-import styles from "../home.module.css";
+import { LuArrowRight, LuArrowUpRight, LuGift, LuShoppingBag, LuSparkles, LuUsersRound } from "react-icons/lu";
+import styles from "./storefront-home.module.css";
 
 export const metadata: Metadata = {
-  title: "Bion web app",
-  description: "Gift cards, shopping cashback, points, and referrals in one place.",
+  title: "Shop, gift, and earn with Bion",
+  description: "Explore cashback offers, digital gift cards, and Bion rewards.",
   robots: { index: false, follow: false },
 };
 
-const products = [
-  { name: "Shopping & cashback", description: "Discover stores and see their cashback offers.", icon: LuShoppingBag, tone: "shopping", href: "/app/shopping" },
-  { name: "Gift cards", description: "See gift card options and open the existing Bion Telegram Mini App to purchase.", icon: LuGift, tone: "gift", href: "/app/gift-cards" },
-  { name: "Bion Points", description: "Earn-only points. Web balance access is coming soon.", icon: LuSparkles, tone: "points", href: "/app/account#points" },
-  { name: "Referrals", description: "Web referral details are coming soon.", icon: LuUsers, tone: "referrals", href: "/app/account#referrals" },
-] as const;
-const future = [
-  { name: "Credit", description: "Credit applications are not available on the web yet.", icon: LuWalletCards },
-  { name: "On/off-ramp", description: "Move between local money and stablecoins when supported.", icon: LuArrowLeftRight },
-  { name: "Virtual cards", description: "Virtual cards aren’t available on the website yet.", icon: LuCreditCard },
-] as const;
-
 export default function WebApp() {
   return (
-    <div className={styles.site}>
-      <header className={styles.header}>
-        <div className={styles.wrap}>
-          <Link href="/" className={styles.logo} aria-label="Bion home">
-            <Image src="/bion_logo_1.png" alt="Bion" width={112} height={44} priority />
-          </Link>
-          <nav aria-label="Web app navigation" className={styles.nav}>
-            <span className={styles.status}>Wallet sign-in coming soon</span>
-            <Link className={styles.secondary} href="/"><LuArrowLeft aria-hidden="true" /> Back to site</Link>
-          </nav>
-        </div>
-      </header>
-      <main>
-        <section className={styles.appIntro} aria-labelledby="app-title">
-          <div className={styles.wrap}>
-            <span className={styles.eyebrow}>BION WEB APP</span>
-            <h1 id="app-title">Your everyday <em>super app.</em></h1>
-            <p>Browse cashback stores and find Bion products.</p>
+      <main className={styles.shell}>
+        <section className={styles.hero} aria-labelledby="storefront-title">
+          <div className={styles.heroCopy}>
+            <span className={styles.tag}>The Bion store</span>
+            <h1 id="storefront-title">Shop, gift,<br />and earn.</h1>
+            <p>Find cashback at stores you love, or pick a digital gift card for someone else.</p>
+            <div className={styles.heroActions}>
+              <Link className={styles.primary} href="/app/shopping">Explore cashback <LuArrowRight aria-hidden="true" /></Link>
+              <Link className={styles.secondary} href="/app/gift-cards">Browse gift cards <LuArrowRight aria-hidden="true" /></Link>
+            </div>
+          </div>
+          <div className={styles.art} aria-hidden="true">
+            <div className={styles.sun} />
+            <div className={styles.bag}><LuShoppingBag /></div>
+            <div className={styles.card}><LuGift /></div>
+            <span className={styles.star}>✦</span>
+            <span className={styles.cashback}>Cashback</span>
           </div>
         </section>
-        <section className={styles.products} aria-labelledby="products-title">
-          <div className={styles.wrap}>
-            <span className={styles.eyebrow}>CHOOSE A PRODUCT</span>
-            <h2 id="products-title">What would you like to do?</h2>
-            <div className={styles.productGrid}>
-              {products.map(({ name, description, icon: Icon, tone, href }) => (
-                <article className={styles.product} key={name}>
-                  <Link className={styles.productInner} href={href}>
-                    <span className={styles.icon} data-tone={tone}><Icon aria-hidden="true" /></span>
-                    <h3>{name}<LuArrowRight aria-hidden="true" /></h3>
-                    <p>{description}</p>
-                  </Link>
-                </article>
-              ))}
-            </div>
-            <div className={styles.future} aria-label="Coming soon">
-              {future.map(({ name, description, icon: Icon }) => (
-                <article className={styles.credit} key={name}>
-                  <span className={styles.icon} data-tone="credit"><Icon aria-hidden="true" /></span>
-                  <div><h3>{name}</h3><p>{description}</p></div>
-                  <span className={styles.status}>Coming soon</span>
-                </article>
-              ))}
-            </div>
+        <section className={styles.choices} aria-labelledby="choose-title">
+          <h2 id="choose-title">What are you looking for?</h2>
+          <div className={styles.grid}>
+            <Link href="/app/shopping" className={styles.tile} data-tone="yellow">
+              <LuShoppingBag aria-hidden="true" /><div><h3>Shopping & cashback</h3><p>Find stores and offers</p></div><LuArrowUpRight aria-hidden="true" />
+            </Link>
+            <Link href="/app/gift-cards" className={styles.tile} data-tone="mint">
+              <LuGift aria-hidden="true" /><div><h3>Gift cards</h3><p>Find a card by brand</p></div><LuArrowUpRight aria-hidden="true" />
+            </Link>
+            <Link href="/app/account#points" className={styles.tile} data-tone="sky">
+              <LuSparkles aria-hidden="true" /><div><h3>Bion Points</h3><p>See your points and ways to earn</p></div><LuArrowUpRight aria-hidden="true" />
+            </Link>
+            <Link href="/app/account#referrals" className={styles.tile} data-tone="lavender">
+              <LuUsersRound aria-hidden="true" /><div><h3>Referrals</h3><p>Find your invite link</p></div><LuArrowUpRight aria-hidden="true" />
+            </Link>
           </div>
+          <aside className={styles.future}><div><strong>Credit</strong><span>Applications are not open.</span></div><span className={styles.tag}>Coming soon</span></aside>
         </section>
       </main>
-      <footer className={styles.footer}>
-        <div className={styles.wrap}>
-          <Link href="/" aria-label="Bion home"><Image src="/bion_logo_1.png" alt="Bion" width={86} height={35} /></Link>
-          <a className={styles.navText} href="mailto:connect@bionapp.com">Contact support</a>
-          <nav aria-label="Legal"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></nav>
-        </div>
-      </footer>
-    </div>
   );
 }

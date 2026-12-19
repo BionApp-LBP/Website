@@ -2,7 +2,7 @@ import "@/styles/globals.css";
 import "@/styles/people.css";
 import "@/styles/globe.css";
 import "@/styles/hero-world.css";
-import Script from "next/script";
+import MarketingAnalytics from "./MarketingAnalytics";
 
 export const metadata = {
   metadataBase: new URL("https://bionapp.com"),
@@ -40,22 +40,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-E85HBG72VH"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-E85HBG72VH');
-          `}
-        </Script>
-      </head>
-      <body className="relative" suppressHydrationWarning>{children}</body>
+      <body className="relative" suppressHydrationWarning>
+        <MarketingAnalytics />
+        {children}
+      </body>
     </html>
   );
 }
